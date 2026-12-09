@@ -32,6 +32,8 @@ RUN getent group docker >/dev/null 2>&1 \
   ; usermod --append --groups docker jenkins
 
 # --- Plugins declarados (instalados en build, versiones resueltas por el CLI) ---
+# CDN oficial directo: updates.jenkins.io redirige a espejos que no responden.
+ENV JENKINS_UC_DOWNLOAD_URL=https://archives.jenkins.io/plugins
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 
